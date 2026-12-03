@@ -9,8 +9,8 @@ A self-built virtualization and security lab I use to practice networking, firew
 - SSD for Proxmox and VMs, 2 TB USB drive for media storage
 - TP-Link managed switch
 - ## Hardware Build & Upgrades
-- I repurposed a home desktop into the Proxmox host and did the hardware work myself:
-- Installed additional RAM to support running multiple VMs
+-Installed 16GB (2x8GB) DDR4-2666 RAM to support running multiple VMs
+- Replaced one broken cooling fan (87mm PLD09210S12HH) on an MSI GTX 1660 Super Ventus XS, restoring proper GPU cooling
 - Installed an NVMe SSD as the primary drive for Proxmox and VM storage
 - Created a bootable Proxmox VE USB installer and installed Proxmox onto an NVMe SSD as the host OS drive
 - Repaired the GPU cooling (MSI GTX 1660 Super) after fan blade damage
