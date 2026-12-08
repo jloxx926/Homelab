@@ -12,11 +12,11 @@ Turn a repurposed desktop into a hypervisor that runs my entire lab.
 ## What It Runs
 | ID | Type | Service | VLAN |
 |---|---|---|---|
+| 100 | VM | OPNsense (firewall/router) | All (VLAN gateway) |
 | 101 | LXC | Pi-hole (DNS filtering) | Home LAN |
 | 102 | VM | Wazuh SIEM | 20 Servers |
+| 103 | VM | Kali Linux (attack box) | 50 Attack |
 | 105 | LXC | Plex Media Server | 20 Servers |
-| [ID] | VM | Kali Linux (attack box) | 50 Attack |
-| [ID] | VM | OPNsense [if it runs here] | All |
 
 ## Administration
 - Proxmox VE 9.2, managed from the Management VLAN
