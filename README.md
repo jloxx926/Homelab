@@ -28,7 +28,27 @@ A self-built virtualization and security lab I use to practice networking, firew
 ## Network Design
 - Segmented with VLANs; vulnerable machines isolated in their own VLAN
 - WireGuard remote access to the lab and home LAN, with firewall rules and source NAT
-- [Add network diagram here]
+```mermaid
+flowchart TD
+    Internet((Internet)) --> ISP[ISP Gateway<br/>Home LAN]
+    ISP --> PH[Pi-hole LXC 101]
+    ISP --> WG[Remote clients<br/>WireGuard VPN]
+    ISP --> OPN
+
+    subgraph Proxmox["Proxmox VE Host"]
+        OPN[OPNsense VM 100<br/>Firewall / Router]
+        OPN --> V10[VLAN 10<br/>Lab LAN]
+        OPN --> V20[VLAN 20 Servers<br/>Wazuh VM 102<br/>Plex LXC 105]
+        OPN --> V30[VLAN 30<br/>IoT]
+        OPN --> V40[VLAN 40<br/>Isolated Lab]
+        OPN --> V50[VLAN 50 Attack<br/>Kali VM 103]
+        OPN --> V99[VLAN 99<br/>Management]
+    end
+
+    WG -.tunnel.-> OPN
+    OPN --- SW[TP-Link TL-SG108E<br/>Managed Switch]
+```
+
 
 ## Projects
 - [ ] WireGuard remote access + key rotation
